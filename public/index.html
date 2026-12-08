@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+  <meta name="theme-color" content="#0d2a4a">
+  <meta name="description" content="Gran Negocio Argento: comprá las empresas argentinas, cobrá alquiler y fundí a tus amigos. Multijugador por salas.">
+  <title>Gran Negocio Argento</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧉</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Rye&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="bgSky" aria-hidden="true"></div>
+
+  <!-- ========== INICIO ========== -->
+  <section id="home" class="screen active">
+    <div class="homeWrap">
+      <div class="hero">
+        <div class="heroSun" id="heroSun"></div>
+        <h1 class="logo"><span class="l1">Gran Negocio</span><span class="l2">Argento</span></h1>
+        <p class="tag">Comprá las empresas más grandes del país, cobrá alquiler y fundí a tus amigos.</p>
+      </div>
+
+      <div class="panel" id="homePanel">
+        <div id="inviteBanner" class="invite hidden">🎉 Te invitaron a la sala <b id="inviteCode"></b></div>
+        <label class="lbl" for="nameInput">Tu nombre</label>
+        <input id="nameInput" maxlength="16" placeholder="Ej: Facu" autocomplete="nickname">
+        <label class="lbl">Elegí tu ficha</label>
+        <div class="tokenPick" id="homeTokens"></div>
+
+        <div id="joinBox" class="hidden">
+          <button class="btn big gold" id="joinInviteBtn">Entrar a la sala</button>
+          <button class="btn link" id="createInsteadBtn">Mejor creo mi propia sala</button>
+        </div>
+        <div id="createBox">
+          <button class="btn big gold" id="createBtn">🏗️ Crear sala</button>
+          <div class="or"><span>o unite con un código</span></div>
+          <div class="joinRow">
+            <input id="codeInput" maxlength="5" placeholder="CÓDIGO" autocapitalize="characters" autocomplete="off">
+            <button class="btn" id="joinBtn">Unirme</button>
+          </div>
+        </div>
+        <p class="err" id="homeErr"></p>
+      </div>
+
+      <details class="panel rules">
+        <summary>📖 ¿Cómo se juega?</summary>
+        <div class="rulesBody" id="rulesBody"></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ========== SALA DE ESPERA ========== -->
+  <section id="lobby" class="screen">
+    <div class="homeWrap">
+      <div class="panel">
+        <div class="lobbyHead">
+          <div>
+            <div class="lbl">Código de la sala</div>
+            <div class="bigCode" id="lobbyCode">-----</div>
+          </div>
+          <button class="btn gold" id="shareBtn">🔗 Compartir link</button>
+        </div>
+        <p class="hint">Mandales el link a tus amigos: lo abren desde el celu, la tablet o la compu y entran directo.</p>
+        <div class="linkBox" id="linkBox"></div>
+      </div>
+
+      <div class="panel">
+        <div class="lbl">Jugadores <span id="lobbyCount"></span></div>
+        <div id="lobbyPlayers" class="lobbyPlayers"></div>
+        <div class="lbl">Tu ficha</div>
+        <div class="tokenPick" id="lobbyTokens"></div>
+      </div>
+
+      <div class="panel">
+        <div class="lbl">Reglas de la mesa <span class="hostOnly" id="hostNote"></span></div>
+        <div class="settings" id="settings"></div>
+      </div>
+
+      <button class="btn big gold" id="startBtn">🎲 ¡Arrancar partida!</button>
+      <p class="hint center" id="startHint"></p>
+      <button class="btn link" id="leaveLobbyBtn">Salir de la sala</button>
+    </div>
+  </section>
+
+  <!-- ========== PARTIDA ========== -->
+  <section id="game" class="screen">
+    <header class="topbar">
+      <div class="tbLogo"><span class="miniSun" id="miniSun"></span><span class="tbTitle">Gran Negocio <b>Argento</b></span></div>
+      <div class="tbRight">
+        <span class="chip" id="tbCode" title="Código de la sala"></span>
+        <span class="chip hidden" id="tbClock" title="Tiempo restante de la partida"></span>
+        <button class="iconBtn" id="soundBtn" title="Sonido">🔊</button>
+        <button class="iconBtn" id="menuBtn" title="Menú">☰</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <div class="boardWrap" id="boardWrap">
+        <div id="board">
+          <div class="center" id="center">
+            <div class="cBrand"><span class="cSun" id="cSun"></span><div class="cTitle">Gran Negocio<b>Argento</b></div></div>
+            <div class="cTurn" id="cTurn"></div>
+            <div class="diceRow" id="diceRow">
+              <div class="die" id="die0"></div>
+              <div class="die" id="die1"></div>
+            </div>
+            <div class="cMsg" id="cMsg"></div>
+            <div class="cActions" id="cActions"></div>
+            <div class="timer hidden" id="turnTimer"><i></i></div>
+            <div class="cPot hidden" id="cPot"></div>
+          </div>
+          <div id="tokens"></div>
+          <div id="fx"></div>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="reactRow" id="reactRow"></div>
+        <div class="players" id="players"></div>
+        <div class="tabs">
+          <button class="tab active" data-tab="mine">🏢 Mis empresas</button>
+          <button class="tab" data-tab="trade">🤝 Tratos <span class="badge hidden" id="tradeBadge"></span></button>
+          <button class="tab" data-tab="log">📜 Movidas</button>
+        </div>
+        <div class="tabBody" id="tab-mine"></div>
+        <div class="tabBody hidden" id="tab-trade"></div>
+        <div class="tabBody hidden" id="tab-log"><ul class="log" id="log"></ul></div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- ========== CAPAS ========== -->
+  <div id="modalBack" class="modalBack hidden"><div class="modal" id="modal"></div></div>
+  <div id="cardShow" class="cardShow hidden"></div>
+  <div id="auctionBox" class="auctionBox hidden"></div>
+  <div id="endScreen" class="endScreen hidden"></div>
+  <div id="confetti"></div>
+  <div id="toasts"></div>
+  <div id="conn" class="conn hidden">Reconectando…</div>
+
+  <script src="/data.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
